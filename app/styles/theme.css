@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap');
+html, body, [class*="css"] { font-family: 'IBM Plex Sans', sans-serif; }
+.page-title { font-weight: 600; letter-spacing: -0.02em; color: #0b3b4a; margin-bottom: 0; }
+.page-sub { color: #52707a; margin-top: 0.2rem; margin-bottom: 1.2rem; }
+.disclaimer { border-left: 4px solid #b3541e; background: #fbf1ea; color: #5a2d10;
+  padding: 0.6rem 0.9rem; border-radius: 4px; font-size: 0.88rem; margin-bottom: 1rem; }
+[data-testid="stMetric"] { background: #f3f8f9; border: 1px solid #d5e5e9; border-radius: 8px; padding: 0.7rem 0.9rem; }
+[data-testid="stSidebar"] { background: #0b3b4a; }
+[data-testid="stSidebar"] * { color: #e6f1f3 !important; }
+@media (max-width: 768px) { .page-title { font-size: 1.5rem; } }
