@@ -5,6 +5,7 @@ filled in by later milestones; until then they render an honest status panel.
 """
 from __future__ import annotations
 
+import importlib
 from collections.abc import Callable
 
 import streamlit as st
@@ -31,6 +32,17 @@ PAGES = [
 ]
 
 
+IMPLEMENTED = {"overview": "overview", "drugs": "drug_explorer", "cell-lines": "cell_line_explorer",
+               "datasets": "dataset_explorer", "methodology": "methodology"}
+
+
+def _lazy(module: str) -> Callable[[], None]:
+    def render() -> None:
+        importlib.import_module(f"app.views.{module}").render()
+
+    return render
+
+
 def _make(title: str, subtitle: str, milestone: str, planned: list[str]) -> Callable[[], None]:
     def render() -> None:
         ui.page_header(title, subtitle)
@@ -42,6 +54,6 @@ def _make(title: str, subtitle: str, milestone: str, planned: list[str]) -> Call
 
 def build_pages() -> list:
     return [
-        st.Page(_make(t, sub, ms, pl), title=t, icon=ic, url_path=path, default=(path == "overview"))
+        st.Page(_lazy(IMPLEMENTED[path]) if path in IMPLEMENTED else _make(t, sub, ms, pl), title=t, icon=ic, url_path=path, default=(path == "overview"))
         for path, t, ic, sub, ms, pl in PAGES
     ]

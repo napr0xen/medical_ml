@@ -42,7 +42,9 @@ def collapse_replicates(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     ic50 = df["ic50"].where(np.isfinite(df["ic50"]))
     g = df.assign(ic50_finite=ic50).groupby(["compound_id", "depmap_id"], sort=True)
     out = g.agg(auc=("auc", "median"), auc_sd=("auc", "std"), n_obs=("auc", "size"),
-                ic50_uM=("ic50_finite", "median"), r2_median=("r2", "median")).reset_index()
+                ic50_uM=("ic50_finite", "median"), r2_median=("r2", "median"),
+                upper_limit=("upper_limit", "median"), lower_limit=("lower_limit", "median"),
+                slope=("slope", "median"), ec50_uM=("ec50", "median")).reset_index()
     out["ic50_censored"] = out["ic50_uM"].isna()
     stats = {"input_curves": int(len(df)), "output_pairs": int(len(out)),
              "pairs_with_multiple_curves": int((out["n_obs"] > 1).sum()),

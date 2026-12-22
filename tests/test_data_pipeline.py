@@ -15,7 +15,7 @@ def synthetic_curves(n_cells=12, n_drugs=10, seed=0) -> pd.DataFrame:
     for d in range(n_drugs):
         for c in range(n_cells):
             rows.append({"broad_id": f"BRD-K{d:08d}-001-01-9", "depmap_id": f"ACH-{c + 1:06d}", "ccle_name": f"CL{c}",
-                         "screen_id": "HTS002", "auc": rng.uniform(0.1, 1.6), "ic50": rng.uniform(0.01, 20), "ec50": 1.0,
+                         "screen_id": "HTS002", "auc": rng.uniform(0.1, 1.6), "ic50": rng.uniform(0.01, 20), "ec50": 1.0, "upper_limit": 1.0, "lower_limit": 0.1, "slope": 2.0,
                          "r2": 0.5, "passed_str_profiling": True, "name": f"drug{d}", "moa": "x", "target": "y",
                          "disease.area": None, "indication": None, "smiles": "CCO", "phase": "Launched"})
     return pd.DataFrame(rows)

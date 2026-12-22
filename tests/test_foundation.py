@@ -2,7 +2,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-from app.pages.registry import PAGES
+from app.views.registry import PAGES
 from src.config import ROOT, get_settings
 
 MAIN = str(ROOT / "app" / "main.py")
