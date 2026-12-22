@@ -168,3 +168,8 @@ def test_predictor_explanation_matches_prediction_and_baselines_return_none(ml_p
     assert e["prediction"] == pytest.approx(pred.predicted_auc, abs=1e-3) and len(e["top_contributions"]) == 4
     training.deploy(r, training.load_modelling_tables(ml_processed), name="compound_mean", processed=ml_processed)
     assert Predictor(processed=ml_processed).explain("ACH-000003", compound_id="BRD-K00000001") is None
+
+
+def test_registry_rejects_path_traversal():
+    with pytest.raises(ValueError, match="invalid model"):
+        model_registry.load_model("../etc", "v1")

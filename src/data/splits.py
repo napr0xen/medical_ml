@@ -34,6 +34,8 @@ def make_split(df: pd.DataFrame, strategy: str = "random", val_frac: float = 0.1
         if scaffold_map is None:
             raise ValueError("scaffold strategy needs scaffold_map (compound_id -> scaffold)")
         sc = df[drug_col].map(scaffold_map).to_numpy()
+        if pd.isna(sc).any():
+            raise ValueError("scaffold_map misses some compounds; they would silently drop out of every partition")
         tr, va, te = _split_groups(sc, (val_frac, test_frac), rng)
         return {"train": np.flatnonzero(np.isin(sc, list(tr))), "val": np.flatnonzero(np.isin(sc, list(va))),
                 "test": np.flatnonzero(np.isin(sc, list(te)))}

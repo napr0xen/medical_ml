@@ -149,3 +149,9 @@ def test_conformal_intervals_cover_nominal_level_under_exchangeability():
     assert shifted < 0.8
     with pytest.raises(ValueError):
         uncertainty.conformal_halfwidth([], [])
+
+
+def test_scaffold_split_rejects_incomplete_map():
+    df = pd.DataFrame({"depmap_id": list("abcd"), "compound_id": ["x", "y", "z", "w"]})
+    with pytest.raises(ValueError, match="misses"):
+        splits.make_split(df, "scaffold", scaffold_map={"x": "s1", "y": "s2"})

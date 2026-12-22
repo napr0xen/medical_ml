@@ -21,7 +21,7 @@ def get_predictor() -> Predictor:
 def _interval_for(pred, meta: dict) -> tuple[str, dict | None]:
     """Choose the conformal interval whose validation scenario matches what is novel about this request."""
     gen = meta.get("generalization", {})
-    new_c = any("compound was not" in w or "Out of domain" in w for w in pred.warnings)
+    new_c = any("compound was not" in w or "Out of domain" in w or "could not be parsed" in w for w in pred.warnings)
     new_l = any("cell line was not" in w for w in pred.warnings)
     key = "double_cold" if new_c and new_l else "compound" if new_c else "cell_line" if new_l else "random"
     iv = gen.get(key, {}).get("interval_90") if gen else None
@@ -85,8 +85,10 @@ def render() -> None:
                 help="Experimental value from PRISM, shown separately. If present, the model may have been trained on it.")
     for w in res.warnings:
         st.warning(w)
+    if res.measured_auc is not None:
+        st.info("A measurement exists for this pair and the model may have been trained on it, so this prediction can be in-sample and optimistic.")
     if not res.warnings:
-        st.success("No domain warnings: compound and cell line were seen in training and the structure is close to training compounds.")
+        st.success("No domain warnings: compound and cell line appear in the model's training entities and the structure is close to training compounds.")
 
     ref = res.reference
     if ref:
