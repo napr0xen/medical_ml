@@ -9,6 +9,7 @@ from src.experiments import report  # noqa: E402
 
 if __name__ == "__main__":
     pattern = sys.argv[1] if len(sys.argv) > 1 else "m4_*.json"
+    out_name = sys.argv[2] if len(sys.argv) > 2 else "MODEL_COMPARISON.md"
     md = report.build(ROOT / "reports" / "experiments", pattern)
-    (ROOT / "reports" / "MODEL_COMPARISON.md").write_text(md)
+    (ROOT / "reports" / out_name).write_text(md)
     print(md[:600])

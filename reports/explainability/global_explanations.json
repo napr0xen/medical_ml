@@ -1,0 +1,531 @@
+{
+  "model": "lightgbm",
+  "version": "20261222T193836",
+  "partition": "held-out random test",
+  "shap_rows": 3000,
+  "permutation_rows": 8000,
+  "base_value": 0.9686500902150496,
+  "global": {
+    "top_features": [
+      {
+        "feature": "desc:heavy_atoms",
+        "label": "descriptor: heavy_atoms",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.01962166194316783
+      },
+      {
+        "feature": "desc:mol_weight",
+        "label": "descriptor: mol_weight",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.017985256699406864
+      },
+      {
+        "feature": "desc:hba",
+        "label": "descriptor: hba",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.009546120122523217
+      },
+      {
+        "feature": "desc:tpsa",
+        "label": "descriptor: tpsa",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.009375996825432291
+      },
+      {
+        "feature": "desc:logp",
+        "label": "descriptor: logp",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.007685807981957717
+      },
+      {
+        "feature": "desc:aromatic_rings",
+        "label": "descriptor: aromatic_rings",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.007330307600654561
+      },
+      {
+        "feature": "desc:hbd",
+        "label": "descriptor: hbd",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.006469333730564014
+      },
+      {
+        "feature": "desc:fraction_csp3",
+        "label": "descriptor: fraction_csp3",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.006373018916102003
+      },
+      {
+        "feature": "desc:ring_count",
+        "label": "descriptor: ring_count",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.005959197524626621
+      },
+      {
+        "feature": "expr:RAB34 (83871)",
+        "label": "RAB34 expression",
+        "group": "cell_expression",
+        "mean_abs_shap": 0.004431081701385865
+      },
+      {
+        "feature": "fp:753",
+        "label": "Morgan bit 753",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0036115595889406283
+      },
+      {
+        "feature": "fp:1011",
+        "label": "Morgan bit 1011",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0031431363900090757
+      },
+      {
+        "feature": "desc:rotatable_bonds",
+        "label": "descriptor: rotatable_bonds",
+        "group": "drug_descriptors",
+        "mean_abs_shap": 0.003126436966997609
+      },
+      {
+        "feature": "fp:404",
+        "label": "Morgan bit 404",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0030958815301442466
+      },
+      {
+        "feature": "fp:463",
+        "label": "Morgan bit 463",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.003016138615252349
+      },
+      {
+        "feature": "fp:378",
+        "label": "Morgan bit 378",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0030005856739540667
+      },
+      {
+        "feature": "fp:233",
+        "label": "Morgan bit 233",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0029201564087964604
+      },
+      {
+        "feature": "fp:511",
+        "label": "Morgan bit 511",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0025660564771139327
+      },
+      {
+        "feature": "fp:475",
+        "label": "Morgan bit 475",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.002533596537942168
+      },
+      {
+        "feature": "fp:128",
+        "label": "Morgan bit 128",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.002466958016132935
+      },
+      {
+        "feature": "fp:130",
+        "label": "Morgan bit 130",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.002446297677255456
+      },
+      {
+        "feature": "expr:AZGP1 (563)",
+        "label": "AZGP1 expression",
+        "group": "cell_expression",
+        "mean_abs_shap": 0.002415303941420129
+      },
+      {
+        "feature": "fp:428",
+        "label": "Morgan bit 428",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0023130395370606367
+      },
+      {
+        "feature": "fp:301",
+        "label": "Morgan bit 301",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.002241369539984058
+      },
+      {
+        "feature": "expr:EDIL3 (10085)",
+        "label": "EDIL3 expression",
+        "group": "cell_expression",
+        "mean_abs_shap": 0.0021999649919912734
+      },
+      {
+        "feature": "fp:503",
+        "label": "Morgan bit 503",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.002161592502695569
+      },
+      {
+        "feature": "fp:122",
+        "label": "Morgan bit 122",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0021296266655523853
+      },
+      {
+        "feature": "fp:484",
+        "label": "Morgan bit 484",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0020175834586960836
+      },
+      {
+        "feature": "fp:441",
+        "label": "Morgan bit 441",
+        "group": "drug_morgan",
+        "mean_abs_shap": 0.0019605012044721635
+      },
+      {
+        "feature": "expr:SLC43A3 (29015)",
+        "label": "SLC43A3 expression",
+        "group": "cell_expression",
+        "mean_abs_shap": 0.0019562445923664348
+      }
+    ],
+    "group_share_of_mean_abs_shap": {
+      "drug_descriptors": 0.1442579913699909,
+      "drug_morgan": 0.5160432692611663,
+      "cell_expression": 0.33737650627274834,
+      "cell_mutation": 0.0017818412654949979,
+      "cell_lineage": 0.0005403918305994381
+    },
+    "interaction_proxy": {
+      "cell_side_shap_variance": 0.003774839328556965,
+      "cell_side_within_compound_fraction": 0.5712099012299412,
+      "drug_side_shap_variance": 0.04379866209186213,
+      "cell_to_drug_variance_ratio": 0.08618617894399877
+    }
+  },
+  "group_permutation": [
+    {
+      "group": "drug_morgan",
+      "n_features": 1024,
+      "rmse_increase_mean": 0.11097989271803692,
+      "rmse_increase_sd": 0.0007108193406323229,
+      "baseline_rmse": 0.17041737847311342
+    },
+    {
+      "group": "drug_descriptors",
+      "n_features": 11,
+      "rmse_increase_mean": 0.06562103140865228,
+      "rmse_increase_sd": 0.0009598934827605434,
+      "baseline_rmse": 0.17041737847311342
+    },
+    {
+      "group": "cell_expression",
+      "n_features": 500,
+      "rmse_increase_mean": 0.02465612041985842,
+      "rmse_increase_sd": 0.00016567029628593264,
+      "baseline_rmse": 0.17041737847311342
+    },
+    {
+      "group": "cell_lineage",
+      "n_features": 20,
+      "rmse_increase_mean": 2.279808179343294e-05,
+      "rmse_increase_sd": 8.697065127866721e-06,
+      "baseline_rmse": 0.17041737847311342
+    },
+    {
+      "group": "cell_mutation",
+      "n_features": 51,
+      "rmse_increase_mean": 1.785028748687208e-05,
+      "rmse_increase_sd": 9.634205232609434e-06,
+      "baseline_rmse": 0.17041737847311342
+    }
+  ],
+  "feature_permutation_top15": [
+    {
+      "feature": "desc:heavy_atoms",
+      "label": "descriptor: heavy_atoms",
+      "rmse_increase_mean": 0.010588931911294305,
+      "rmse_increase_sd": 0.00021041696790609758
+    },
+    {
+      "feature": "desc:mol_weight",
+      "label": "descriptor: mol_weight",
+      "rmse_increase_mean": 0.008934604379532344,
+      "rmse_increase_sd": 0.00026590104507674185
+    },
+    {
+      "feature": "desc:tpsa",
+      "label": "descriptor: tpsa",
+      "rmse_increase_mean": 0.0043986675887260724,
+      "rmse_increase_sd": 5.328152077980232e-05
+    },
+    {
+      "feature": "desc:logp",
+      "label": "descriptor: logp",
+      "rmse_increase_mean": 0.004023344298094228,
+      "rmse_increase_sd": 0.00027850021810194465
+    },
+    {
+      "feature": "desc:hba",
+      "label": "descriptor: hba",
+      "rmse_increase_mean": 0.0030646909025458893,
+      "rmse_increase_sd": 0.00023499823733150524
+    },
+    {
+      "feature": "desc:fraction_csp3",
+      "label": "descriptor: fraction_csp3",
+      "rmse_increase_mean": 0.0027784702016800853,
+      "rmse_increase_sd": 0.00015504533039273837
+    },
+    {
+      "feature": "desc:hbd",
+      "label": "descriptor: hbd",
+      "rmse_increase_mean": 0.0019928558695297507,
+      "rmse_increase_sd": 0.00024361032151206175
+    },
+    {
+      "feature": "desc:aromatic_rings",
+      "label": "descriptor: aromatic_rings",
+      "rmse_increase_mean": 0.001964826751431855,
+      "rmse_increase_sd": 0.00014283036632905136
+    },
+    {
+      "feature": "desc:ring_count",
+      "label": "descriptor: ring_count",
+      "rmse_increase_mean": 0.0016980743191701193,
+      "rmse_increase_sd": 0.0001831491973127374
+    },
+    {
+      "feature": "fp:404",
+      "label": "Morgan bit 404",
+      "rmse_increase_mean": 0.0009247910151369091,
+      "rmse_increase_sd": 7.632619274246542e-05
+    },
+    {
+      "feature": "fp:753",
+      "label": "Morgan bit 753",
+      "rmse_increase_mean": 0.0009133370896165413,
+      "rmse_increase_sd": 9.689218164301063e-05
+    },
+    {
+      "feature": "fp:1011",
+      "label": "Morgan bit 1011",
+      "rmse_increase_mean": 0.0008638169076946312,
+      "rmse_increase_sd": 0.0001182197244698368
+    },
+    {
+      "feature": "fp:463",
+      "label": "Morgan bit 463",
+      "rmse_increase_mean": 0.000808903528295768,
+      "rmse_increase_sd": 0.00020064589409543788
+    },
+    {
+      "feature": "desc:rotatable_bonds",
+      "label": "descriptor: rotatable_bonds",
+      "rmse_increase_mean": 0.0007021605070582823,
+      "rmse_increase_sd": 7.872309864219534e-05
+    },
+    {
+      "feature": "expr:RAB34 (83871)",
+      "label": "RAB34 expression",
+      "rmse_increase_mean": 0.0004546189681106187,
+      "rmse_increase_sd": 9.005880640562833e-05
+    }
+  ],
+  "partial_dependence": {
+    "desc:heavy_atoms": {
+      "grid": [
+        -1.7014356851577759,
+        -1.2416326999664307,
+        -0.8737903833389282,
+        -0.689869225025177,
+        -0.505948007106781,
+        -0.3220268487930298,
+        -0.23006626963615417,
+        -0.04614509642124176,
+        0.13777607679367065,
+        0.22973667085170746,
+        0.4136578440666199,
+        0.5975790023803711,
+        0.7815001606941223,
+        1.1493425369262695,
+        2.804633140563965
+      ],
+      "average_prediction": [
+        1.0121117009985365,
+        0.9928679825930371,
+        0.9882590380042404,
+        0.9886348229061609,
+        0.9895929995263322,
+        0.9896554774986526,
+        0.9899595894954083,
+        0.9715704051979699,
+        0.9704837343785113,
+        0.9686326229299184,
+        0.9554503299310693,
+        0.95231233254271,
+        0.9510831300934269,
+        0.9597754024577753,
+        0.9613657689831332
+      ],
+      "label": "descriptor: heavy_atoms"
+    },
+    "desc:mol_weight": {
+      "grid": [
+        -1.635469913482666,
+        -1.124838948249817,
+        -0.8699285387992859,
+        -0.7068193554878235,
+        -0.5296211242675781,
+        -0.35972878336906433,
+        -0.2016579657793045,
+        -0.0441622007638216,
+        0.0882071703672409,
+        0.22085100412368774,
+        0.3922398090362549,
+        0.543429434299469,
+        0.7615160942077637,
+        1.1048818826675415,
+        2.8131237030029297
+      ],
+      "average_prediction": [
+        1.0312451774360512,
+        1.003819426488262,
+        0.9962286373973341,
+        0.9941450666621474,
+        0.9842668201321387,
+        0.98330338601176,
+        0.9673519879874077,
+        0.9713873459094028,
+        0.9674272985382297,
+        0.9671854129152223,
+        0.9661862763721919,
+        0.9597864638115903,
+        0.962083981054636,
+        0.966441618145975,
+        0.9554071708170253
+      ],
+      "label": "descriptor: mol_weight"
+    },
+    "desc:hba": {
+      "grid": [
+        -1.4827028512954712,
+        -1.1306397914886475,
+        -0.7785767316818237,
+        -0.4265136420726776,
+        -0.07445061206817627,
+        0.27761244773864746,
+        0.6296755075454712,
+        0.9817385077476501,
+        1.3338016271591187,
+        3.0941169261932373
+      ],
+      "average_prediction": [
+        0.9901243460226142,
+        0.9881262658637656,
+        0.9885672542272789,
+        0.979786625336144,
+        0.9704634074495889,
+        0.9704401040940611,
+        0.9688130860310755,
+        0.9702129008976413,
+        0.9688437644485616,
+        0.9641119391428961
+      ],
+      "label": "descriptor: hba"
+    },
+    "desc:tpsa": {
+      "grid": [
+        -1.5824971199035645,
+        -1.0387048721313477,
+        -0.8507611751556396,
+        -0.6710439920425415,
+        -0.5039829015731812,
+        -0.3769996166229248,
+        -0.2331414818763733,
+        -0.10204494744539261,
+        0.028629720211029053,
+        0.1446443498134613,
+        0.30516642332077026,
+        0.46168071031570435,
+        0.6975067853927612,
+        1.152594515936723,
+        2.501217842102051
+      ],
+      "average_prediction": [
+        0.9885396347350501,
+        0.990454656180296,
+        0.9939404977985743,
+        0.9994212750975836,
+        0.9821151103779087,
+        0.9696968563376952,
+        0.9691081286487833,
+        0.9688094839164245,
+        0.9732521367038343,
+        0.968012200435881,
+        0.9687483027409515,
+        0.9780744101700323,
+        0.9846870812913353,
+        0.9878789895326043,
+        0.9785655249041812
+      ],
+      "label": "descriptor: tpsa"
+    },
+    "desc:logp": {
+      "grid": [
+        -2.293780565261841,
+        -1.4013546705245972,
+        -0.8989739418029785,
+        -0.6154082827908658,
+        -0.3780226830073754,
+        -0.21283620595932007,
+        -0.03537434712052345,
+        0.09080329537391663,
+        0.21756568551063538,
+        0.3704315721988678,
+        0.5050504773003728,
+        0.6960173845291138,
+        0.9082169532775879,
+        1.2438530921936035,
+        1.8455495834350586
+      ],
+      "average_prediction": [
+        1.0069508553903892,
+        0.9723797240361086,
+        0.9616194426352952,
+        0.9679760899792782,
+        0.964846451295263,
+        0.9713950168788774,
+        0.9699539733754018,
+        0.9691921009107038,
+        0.9732418477235011,
+        0.9781034204870421,
+        0.9788913783615663,
+        0.9748545772543027,
+        0.9748034667039976,
+        0.96842154881971,
+        0.9686024042879676
+      ],
+      "label": "descriptor: logp"
+    },
+    "desc:aromatic_rings": {
+      "grid": [
+        -1.5229921340942383,
+        -0.8112420439720154,
+        -0.09949194639921188,
+        0.6122581362724304,
+        1.3240082263946533,
+        2.0357582569122314
+      ],
+      "average_prediction": [
+        0.9812021354765735,
+        0.9808899262130929,
+        0.9781333866484497,
+        0.9649123004918153,
+        0.9629661427255446,
+        0.9754746285295127
+      ],
+      "label": "descriptor: aromatic_rings"
+    }
+  },
+  "caveat": "Model-behaviour explanations; associations only, not causal biology. SHAP interaction values were not computed."
+}

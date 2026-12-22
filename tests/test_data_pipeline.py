@@ -80,10 +80,11 @@ def test_mapping_report_lists_missing_cell_lines():
 def test_splits_have_no_leakage(strategy):
     df, _ = cleaning.clean_curves(synthetic_curves(40, 30))
     df, _ = cleaning.collapse_replicates(df)
-    sp = splits.make_split(df, strategy, seed=1)
+    smap = {c: f"scaf{i % 8}" for i, c in enumerate(sorted(df.compound_id.unique()))}  # synthetic scaffold groups
+    sp = splits.make_split(df, strategy, seed=1, scaffold_map=smap)
     assert all(len(v) > 0 for v in sp.values())
-    splits.assert_no_leakage(df, sp, strategy)
-    again = splits.make_split(df, strategy, seed=1)
+    splits.assert_no_leakage(df, sp, strategy, scaffold_map=smap)
+    again = splits.make_split(df, strategy, seed=1, scaffold_map=smap)
     assert all((sp[k] == again[k]).all() for k in sp)  # reproducible
 
 
@@ -111,3 +112,40 @@ def test_checksum_verification(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="checksum mismatch"):
         download.download_file("http://x", tmp_path / "g.csv", "0" * 32)
     assert not (tmp_path / "g.csv").exists()
+
+
+def test_scaffold_split_keeps_scaffolds_together_and_detects_violation():
+    from src.features.drug_features import scaffold_groups
+
+    comp = pd.DataFrame({"compound_id": ["a", "b", "c", "d", "e"],
+                         "smiles": ["c1ccccc1CC", "c1ccccc1CCC", "C1CCCCC1N", "CCO", "CCCO"]})
+    g = scaffold_groups(comp)
+    assert g["a"] == g["b"]  # both benzene scaffold
+    assert g["d"] != g["e"] and g["d"].startswith("singleton:")  # acyclic compounds never merged into one group
+    df, _ = cleaning.clean_curves(synthetic_curves(30, 24))
+    df, _ = cleaning.collapse_replicates(df)
+    smap = {c: f"s{i // 3}" for i, c in enumerate(sorted(df.compound_id.unique()))}  # groups of 3 compounds
+    sp = splits.make_split(df, "scaffold", seed=3, scaffold_map=smap)
+    sc = df.compound_id.map(smap).to_numpy()
+    assert not set(sc[sp["train"]]) & set(sc[sp["test"]])
+    bad = {"train": sp["train"], "val": sp["val"], "test": np.array([sp["train"][0]])}
+    with pytest.raises(AssertionError):
+        splits.assert_no_leakage(df, bad, "scaffold", scaffold_map=smap)
+    with pytest.raises(ValueError):
+        splits.make_split(df, "scaffold")
+
+
+def test_conformal_intervals_cover_nominal_level_under_exchangeability():
+    from src.models import uncertainty
+
+    rng = np.random.default_rng(0)
+    yv, yt = rng.normal(size=5000), rng.normal(size=5000)
+    pv = yv + rng.normal(0, 0.3, 5000)
+    pt = yt + rng.normal(0, 0.3, 5000)
+    rep = uncertainty.interval_report(yv, pv, yt, pt)
+    assert rep["90"]["test_coverage"] == pytest.approx(0.9, abs=0.02) and rep["80"]["test_coverage"] == pytest.approx(0.8, abs=0.02)
+    assert rep["90"]["halfwidth"] > rep["80"]["halfwidth"]
+    shifted = uncertainty.coverage(yt, pt + 0.5, rep["90"]["halfwidth"])  # under bias/shift coverage must drop
+    assert shifted < 0.8
+    with pytest.raises(ValueError):
+        uncertainty.conformal_halfwidth([], [])

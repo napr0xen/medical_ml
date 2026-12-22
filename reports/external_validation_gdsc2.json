@@ -1,0 +1,39 @@
+{
+  "mapping": {
+    "gdsc_rows": 242036,
+    "gdsc_drugs": 286,
+    "ambiguous_prism_names_dropped": 3,
+    "overlap_pairs": 29935,
+    "overlap_drugs": 107,
+    "overlap_cell_lines": 340
+  },
+  "evaluated_pairs": 9174,
+  "evaluated_drugs": 107,
+  "evaluated_unseen_cell_lines": 104,
+  "prism_measured_vs_gdsc2_measured_per_drug": {
+    "n_drugs": 104,
+    "median": 0.19787896013932263,
+    "mean": 0.20195594703473305,
+    "frac_positive": 0.8942307692307693
+  },
+  "lightgbm_prediction_vs_gdsc2_per_drug": {
+    "n_drugs": 104,
+    "median": 0.038357780131021715,
+    "mean": 0.04664722270724498,
+    "frac_positive": 0.5865384615384616
+  },
+  "ridge_prediction_vs_gdsc2_per_drug": {
+    "n_drugs": 104,
+    "median": -0.041629347800547195,
+    "mean": -0.044759812640451674,
+    "frac_positive": 0.375
+  },
+  "lightgbm_prediction_vs_prism_measured_per_drug": {
+    "n_drugs": 104,
+    "median": 0.0733751354472546,
+    "mean": 0.0856207677734361,
+    "frac_positive": 0.7115384615384616
+  },
+  "pooled_spearman_lightgbm_vs_gdsc2": 0.5128053845400322,
+  "gdsc2_md5": "7303bf3b53a3cfb8f03e739f51cc810d"
+}
