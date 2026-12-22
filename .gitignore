@@ -1,0 +1,22 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+!.env.example
+# large local data and generated artifacts (see docs/reproducibility.md)
+data/raw/
+data/interim/
+data/processed/
+models/*
+!models/.gitkeep
+!models/README.md
+reports/figures/
+*.parquet
+!tests/fixtures/*.parquet
+# OCC private records
+occ-files/
