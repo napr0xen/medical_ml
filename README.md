@@ -10,8 +10,9 @@ cancer cell line responds to a drug compound in vitro, using real experimental d
 ## Status
 
 Under staged development (milestone branches `phase/01` … `phase/06`, release `v1.0.0`).
-Milestone 1 delivers the project skeleton, configuration, tests, CI and the dashboard shell
-(8 pages). Data, models and analysis arrive in later milestones.
+Milestones 1-3 are complete: foundation, data ingestion, and the exploratory dashboard (Overview, Drug Explorer,
+Cell-Line Explorer, Dataset Explorer, Methodology) with an EDA report (`reports/EDA_REPORT.md`, regenerate with
+`python scripts/run_eda.py`). Predictor, Model Laboratory and Explainability pages are placeholders until milestones 4-6.
 
 ## Quick start
 
@@ -37,7 +38,7 @@ Primary endpoint: PRISM **AUC** (lower AUC = more sensitive; IC50 is right-censo
 
 | Path | Purpose |
 |---|---|
-| `app/` | Streamlit dashboard (`main.py`, `pages/`, `components/`, `styles/`) |
+| `app/` | Streamlit dashboard (`main.py`, `views/`, `components/`, `styles/`) |
 | `src/` | Data, features, models, explainability code (UI-independent) |
 | `configs/` | Central configuration (`config.yaml`) |
 | `data/` | `raw/ interim/ processed/` are git-ignored and rebuilt by the pipeline |

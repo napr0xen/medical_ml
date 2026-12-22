@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-CURVE_COLS = ["broad_id", "depmap_id", "ccle_name", "screen_id", "auc", "ic50", "ec50", "r2", "passed_str_profiling",
+CURVE_COLS = ["broad_id", "depmap_id", "ccle_name", "screen_id", "auc", "ic50", "ec50", "r2", "upper_limit", "lower_limit", "slope", "passed_str_profiling",
               "name", "moa", "target", "disease.area", "indication", "smiles", "phase"]
 
 
