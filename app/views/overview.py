@@ -4,17 +4,22 @@ import plotly.express as px
 import streamlit as st
 
 from app.components import charts, data, ui
-from src.config import ROOT, get_settings
+from src.config import get_settings
 
 
 def model_status() -> tuple[str, str]:
-    reg = ROOT / "models" / "registry.json"
-    if not reg.exists():
-        return "Not trained", "No trained model artifact found (models are built in the ML pipeline)."
+    """(status, detail) from the model registry; detail names the validation-selected model and its held-out metrics."""
     import json
 
-    best = json.loads(reg.read_text()).get("best")
-    return ("Available", str(best)) if best else ("Not trained", "Registry has no selected model.")
+    from src.models import model_registry
+
+    best = model_registry.read_registry().get("best")
+    if not best:
+        return "Not trained", "No trained model artifact found. Train one with `python scripts/train_models.py --deploy`."
+    meta = json.loads((model_registry.models_dir() / best["name"] / best["version"] / "metadata.json").read_text())
+    pooled = meta["test_metrics"]["pooled"]
+    return "Available", (f"`{best['name']}` v{best['version']} ({meta['validation_strategy']} split, held-out test): "
+                         f"RMSE {pooled['rmse']:.3f}, Spearman {pooled['spearman']:.3f}, R\u00b2 {pooled['r2']:.3f}")
 
 
 def render() -> None:

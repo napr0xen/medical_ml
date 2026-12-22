@@ -12,7 +12,7 @@ cancer cell line responds to a drug compound in vitro, using real experimental d
 Under staged development (milestone branches `phase/01` … `phase/06`, release `v1.0.0`).
 Milestones 1-3 are complete: foundation, data ingestion, and the exploratory dashboard (Overview, Drug Explorer,
 Cell-Line Explorer, Dataset Explorer, Methodology) with an EDA report (`reports/EDA_REPORT.md`, regenerate with
-`python scripts/run_eda.py`). Predictor, Model Laboratory and Explainability pages are placeholders until milestones 4-6.
+`python scripts/run_eda.py`). Milestone 4 adds features, 11 compared models, persistence and the prediction pipeline. Predictor, Model Laboratory and Explainability pages arrive in milestones 5-6.
 
 ## Quick start
 
@@ -33,6 +33,14 @@ Sources: PRISM Repurposing 20Q2 (figshare 20564034) and DepMap 22Q2 (figshare 19
 Raw and processed data are git-ignored. See `docs/data_assessment.md` (why these datasets),
 `docs/data_processing.md` (methods) and `docs/data_quality_report.md` (counts, missingness).
 Primary endpoint: PRISM **AUC** (lower AUC = more sensitive; IC50 is right-censored for 46% of pairs).
+
+## Train and compare models (milestone 4)
+
+```bash
+python scripts/train_models.py --rows 150000 --strategies random cell_line --deploy --tag m4   # ~25 min on 15 cores
+python scripts/make_model_report.py                                                           # -> reports/MODEL_COMPARISON.md
+```
+Models are saved under `models/` (git-ignored) with a registry; see `docs/model_documentation.md` and `docs/feature_engineering.md`.
 
 ## Layout
 
