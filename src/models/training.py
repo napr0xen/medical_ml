@@ -12,7 +12,8 @@ import pandas as pd
 from src.config import ROOT, get_logger, get_settings
 from src.data import loaders, splits
 from src.features.pipeline import PairFeaturizer
-from src.models import evaluation
+from src.features.drug_features import scaffold_groups
+from src.models import evaluation, uncertainty
 from src.models.baseline import load_model_config, make_model
 
 log = get_logger(__name__)
@@ -77,16 +78,20 @@ def run_experiment(strategy: str = "random", model_names: list[str] | None = Non
     config = config or load_model_config()
     tables = tables or load_modelling_tables(processed)
     pairs = subsample_pairs(tables["response"], rows, seed)
-    split = splits.make_split(pairs, strategy, seed=seed)
-    splits.assert_no_leakage(pairs, split, strategy)
+    smap = scaffold_groups(tables["compounds"]) if strategy == "scaffold" else None
+    split = splits.make_split(pairs, strategy, seed=seed, scaffold_map=smap)
+    splits.assert_no_leakage(pairs, split, strategy, scaffold_map=smap)
     fz, X = build_features(tables, pairs, split, config["featurizer"], **(feature_toggles or {}))
     lineage = tables["cells"].set_index("depmap_id").lineage
     log.info("%s split: train %d / val %d / test %d rows, %d features", strategy, *(len(split[k]) for k in ("train", "val", "test")), len(fz.feature_names))
-    results, fitted = {}, {}
+    results, fitted, all_preds = {}, {}, {}
     for name in model_names or list(config["models"]):
         t = time.time()
         model, preds, n_fit = fit_predict(name, config["models"][name], X, pairs, split, seed)
         rep = {k: evaluation.full_report(pairs.iloc[split[k]], preds[k], lineage) for k in ("val", "test")}
+        all_preds[name] = preds
+        yv, yt = pairs.auc.to_numpy()[split["val"]], pairs.auc.to_numpy()[split["test"]]
+        rep["intervals"] = uncertainty.interval_report(yv, preds["val"], yt, preds["test"])
         results[name] = {"fit_seconds": round(time.time() - t, 1), "n_train_rows_used": n_fit, "params": config["models"][name].get("params"), **rep}
         if keep_models:
             fitted[name] = model
@@ -101,7 +106,7 @@ def run_experiment(strategy: str = "random", model_names: list[str] | None = Non
                           "target": get_settings().endpoint, "feature_toggles": feature_toggles or {}},
            "results": results, "best_by_validation": best}
     if keep_models:
-        out["_internal"] = {"featurizer": fz, "models": fitted, "pairs": pairs, "split": split, "X": X}
+        out["_internal"] = {"preds": all_preds, "featurizer": fz, "models": fitted, "pairs": pairs, "split": split, "X": X}
     return out
 
 
@@ -113,7 +118,20 @@ def save_experiment(result: dict, tag: str) -> Path:
     return p
 
 
-def deploy(result: dict, tables: dict, name: str | None = None, processed: Path | None = None) -> Path:
+def generalization_summary(results_by_strategy: dict[str, dict], name: str) -> dict:
+    """Held-out test metrics of `name` (and the compound-mean baseline) under every validation strategy that was run."""
+    out = {}
+    for strat, res in results_by_strategy.items():
+        if name in res["results"]:
+            r, b = res["results"][name], res["results"].get("compound_mean")
+            out[strat] = {"test_pooled": r["test"]["pooled"], "within_compound_spearman": r["test"]["within_compound_spearman"]["mean"],
+                          "compound_mean_baseline_test_rmse": b["test"]["pooled"]["rmse"] if b else None,
+                          "interval_90": r["intervals"]["90"], "interval_80": r["intervals"]["80"]}
+    return out
+
+
+def deploy(result: dict, tables: dict, name: str | None = None, processed: Path | None = None,
+           generalization: dict | None = None) -> Path:
     """Persist a fitted model (needs run_experiment(..., keep_models=True)) with full metadata and mark it best in the registry."""
     from src.models import model_registry
 
@@ -135,9 +153,29 @@ def deploy(result: dict, tables: dict, name: str | None = None, processed: Path 
         "training_compound_ids": sorted(tr.compound_id.unique()), "training_cell_line_ids": sorted(tr.depmap_id.unique()),
         "training_target_range": [float(tr.auc.min()), float(tr.auc.max())],
         "reference_distribution": {f"q{int(q * 100)}": float(tr.auc.quantile(q)) for q in (.05, .25, .5, .75, .95)},
+        "uncertainty": {"method": "split-conformal on validation residuals (absolute error)", **result["results"][name]["intervals"]},
+        "generalization": generalization or {},
         "scientific_note": "Predicts experimental in-vitro cell-line AUC; not a clinical treatment recommendation.",
     }
     artifact = {"featurizer": fz, "model": inter["models"][name]}
     d = model_registry.save_model(artifact, meta)
     model_registry.set_best(name, meta["version"])
     return d
+
+
+def rebuild_test_partition(meta: dict, artifact: dict, tables: dict, part: str = "test") -> tuple[pd.DataFrame, np.ndarray]:
+    """Recreate the exact held-out partition of a deployed model (same seed/rows/strategy) and featurise it with the
+    model's FROZEN featuriser. Returns (pairs, X). Raises if the rebuilt partition size differs from the recorded one."""
+    seed, strategy = meta["seed"], meta["validation_strategy"]
+    rows = sum(meta["partition_rows"].values())
+    pairs = subsample_pairs(tables["response"], rows, seed)
+    smap = scaffold_groups(tables["compounds"]) if strategy == "scaffold" else None
+    split = splits.make_split(pairs, strategy, seed=seed, scaffold_map=smap)
+    if len(split[part]) != meta["partition_rows"][part]:
+        raise ValueError("rebuilt partition differs from the recorded one (data or code changed since training)")
+    sub = pairs.iloc[split[part]].reset_index(drop=True)
+    fz: PairFeaturizer = artifact["featurizer"]
+    drug_m = fz.drug_matrix(tables["compounds"][tables["compounds"].compound_id.isin(sub.compound_id)])
+    cell_ids = sub.depmap_id.unique()
+    cell_m = fz.cell_matrix(tables["expr"].loc[cell_ids], tables["mut"].reindex(cell_ids), tables["cells"])
+    return sub, PairFeaturizer.assemble(sub, drug_m, cell_m)

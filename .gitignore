@@ -18,5 +18,6 @@ models/*
 reports/figures/
 *.parquet
 !tests/fixtures/*.parquet
+!reports/explainability/*.parquet
 # OCC private records
 occ-files/

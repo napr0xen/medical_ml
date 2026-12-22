@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Descriptors, Lipinski, rdMolDescriptors
+from rdkit.Chem.Scaffolds import MurckoScaffold
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
 RDLogger.DisableLog("rdApp.*")
@@ -38,3 +39,19 @@ def descriptors(smiles: object) -> dict[str, float]:
 
 def descriptor_table(smiles: pd.Series) -> pd.DataFrame:
     return pd.DataFrame([descriptors(s) for s in smiles], index=smiles.index, columns=DESCRIPTOR_COLUMNS)
+
+
+def murcko_scaffold(smiles: object) -> str | None:
+    """Bemis-Murcko scaffold SMILES of the parent compound; '' for acyclic molecules; None if unparseable."""
+    mol = parse_smiles(smiles)
+    return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) if mol is not None else None
+
+
+def scaffold_groups(compounds: pd.DataFrame) -> dict[str, str]:
+    """compound_id -> scaffold group. Acyclic / unparseable compounds form singleton groups (their own id) so they
+    do not collapse into one giant group."""
+    out = {}
+    for cid, smi in zip(compounds["compound_id"], compounds["smiles"]):
+        sc = murcko_scaffold(smi)
+        out[cid] = sc if sc else f"singleton:{cid}"
+    return out

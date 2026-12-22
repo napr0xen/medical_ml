@@ -42,6 +42,17 @@ python scripts/make_model_report.py                                             
 ```
 Models are saved under `models/` (git-ignored) with a registry; see `docs/model_documentation.md` and `docs/feature_engineering.md`.
 
+## Validate and explain (milestone 5)
+
+```bash
+python scripts/train_models.py --rows 150000 --strategies random cell_line compound double_cold scaffold --deploy --tag m5
+python scripts/run_cv.py --models compound_mean lightgbm --folds 5       # grouped CV
+python scripts/run_external_validation.py                                 # GDSC2 rank agreement (downloads 22 MB)
+python scripts/run_explainability.py                                      # SHAP / permutation / partial dependence
+```
+Results and interpretation: `docs/validation_and_explainability.md`. **Headline:** pooled R2 ~0.6 is mostly compound identity; on unseen cell
+lines no learned model beats the compound-mean baseline, and unseen compounds give R2 of only ~0.03-0.10.
+
 ## Layout
 
 | Path | Purpose |

@@ -24,6 +24,16 @@ depmap:
     CCLE_mutations_bool_damaging.csv: {url: "https://ndownloader.figshare.com/files/34989943", md5: 4bb3f75f798cfa867c34f9abd4553490}
     CCLE_mutations_bool_hotspot.csv: {url: "https://ndownloader.figshare.com/files/34989946", md5: e88e3eacbd9fb529a3679f43cf237423}
 
+gdsc2:   # external validation only; never used for training. Not part of the default download.
+  name: GDSC2 fitted dose-response (release 27Oct23)
+  source: https://cellmodelpassports.sanger.ac.uk/downloads
+  repository: https://cmp.cog.sanger.ac.uk/download/GDSC2_fitted_dose_response_27Oct23.xlsx
+  version: 27Oct23
+  license: "Sanger data usage policy: https://depmap.sanger.ac.uk/documentation/data-usage-policy/ (not independently verified)"
+  citation: "Iorio F et al. Cell 166, 740-754 (2016); Yang W et al. Nucleic Acids Res 41, D955-D961 (2013). Genomics of Drug Sensitivity in Cancer."
+  files:
+    GDSC2_fitted_dose_response_27Oct23.xlsx: {url: "https://cmp.cog.sanger.ac.uk/download/GDSC2_fitted_dose_response_27Oct23.xlsx", md5: 7303bf3b53a3cfb8f03e739f51cc810d}  # md5 recorded at first download; Sanger publishes none
+
 # Processing choices (documented in docs/data_processing.md)
 processing:
   screen_id: HTS002          # the 1,448-compound, 8-dose screen of Corsello et al.; other screens use different protocols

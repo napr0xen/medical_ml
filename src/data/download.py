@@ -13,7 +13,8 @@ from src.config import ROOT, get_logger, get_settings
 
 log = get_logger(__name__)
 REGISTRY = ROOT / "configs" / "datasets.yaml"
-SOURCE_DIRS = {"prism": "prism", "depmap": "depmap"}
+SOURCE_DIRS = {"prism": "prism", "depmap": "depmap", "gdsc2": "gdsc"}
+DEFAULT_SOURCES = ["prism", "depmap"]  # gdsc2 is optional (external validation): download_all(sources=["gdsc2"])
 
 
 def load_registry(path: Path = REGISTRY) -> dict:
@@ -55,7 +56,7 @@ def download_all(raw_dir: Path | None = None, sources: list[str] | None = None) 
     raw_dir = raw_dir or get_settings().paths["data_raw"]
     reg = load_registry()
     out = {}
-    for key in sources or list(SOURCE_DIRS):
+    for key in sources or DEFAULT_SOURCES:
         meta = reg[key]
         files = [download_file(f["url"], raw_dir / SOURCE_DIRS[key] / name, f["md5"]) for name, f in meta["files"].items()]
         out[key] = {k: meta[k] for k in ("name", "source", "repository", "version", "license", "citation")} | {"files": files}
