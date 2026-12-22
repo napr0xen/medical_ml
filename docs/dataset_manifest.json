@@ -1,0 +1,185 @@
+{
+  "build_date": "2026-12-22",
+  "target": {
+    "endpoint": "auc",
+    "direction": "lower AUC = more sensitive",
+    "screen_id": "HTS002"
+  },
+  "processing_operations": [
+    {
+      "operation": "raw",
+      "records": 753778
+    },
+    {
+      "operation": "keep screen_id == HTS002",
+      "records": 602495
+    },
+    {
+      "operation": "drop invalid cell-line / compound identifiers",
+      "records": 592912
+    },
+    {
+      "operation": "drop non-finite AUC",
+      "records": 592912
+    },
+    {
+      "operation": "drop AUC > 2.0 (extrapolation artefacts) or < 0",
+      "records": 591538
+    },
+    {
+      "operation": "drop cell lines failing STR profiling",
+      "records": 591538
+    },
+    {
+      "operation": "collapse batches/replicates to one median-AUC row per compound x cell line",
+      "records": 591082
+    }
+  ],
+  "quality": {
+    "response": {
+      "rows": 591082,
+      "compounds": 1395,
+      "cell_lines": 480,
+      "input_curves": 591538,
+      "output_pairs": 591082,
+      "pairs_with_multiple_curves": 456,
+      "ic50_censored_fraction": 0.4632
+    },
+    "auc_summary": {
+      "count": 591082.0,
+      "mean": 0.9689,
+      "std": 0.2865,
+      "min": 0.0042,
+      "25%": 0.8102,
+      "50%": 0.9166,
+      "75%": 1.164,
+      "max": 1.9999
+    },
+    "raw_missingness": {
+      "broad_id": 0.0,
+      "depmap_id": 0.013448,
+      "ccle_name": 0.015319,
+      "screen_id": 0.0,
+      "r2": 0.0,
+      "auc": 0.0,
+      "ec50": 0.0,
+      "ic50": 0.461038,
+      "passed_str_profiling": 0.0,
+      "name": 0.005991,
+      "moa": 0.0469,
+      "target": 0.176496,
+      "disease.area": 0.654419,
+      "indication": 0.654419,
+      "smiles": 0.005991,
+      "phase": 0.005991
+    },
+    "compounds_with_valid_smiles": 1395,
+    "compounds_total": 1395,
+    "expression_shape": [
+      476,
+      19221
+    ],
+    "mutation_damaging_shape": [
+      480,
+      7102
+    ],
+    "mutation_hotspot_shape": [
+      480,
+      1002
+    ],
+    "cell_lines_by_lineage": {
+      "lung": 102,
+      "skin": 40,
+      "central_nervous_system": 34,
+      "pancreas": 33,
+      "ovary": 30,
+      "colorectal": 27,
+      "esophagus": 24,
+      "urinary_tract": 23,
+      "breast": 22,
+      "upper_aerodigestive": 22,
+      "uterus": 21,
+      "kidney": 18,
+      "gastric": 17,
+      "liver": 17,
+      "soft_tissue": 12,
+      "bone": 12,
+      "thyroid": 10,
+      "bile_duct": 7,
+      "peripheral_nervous_system": 5,
+      "prostate": 4
+    },
+    "mapping": {
+      "expression": {
+        "covered": 476,
+        "total": 480,
+        "missing": [
+          "ACH-000047",
+          "ACH-000309",
+          "ACH-000979",
+          "ACH-001024"
+        ]
+      },
+      "mutations_damaging": {
+        "covered": 480,
+        "total": 480,
+        "missing": []
+      },
+      "mutations_hotspot": {
+        "covered": 480,
+        "total": 480,
+        "missing": []
+      }
+    }
+  },
+  "sources": {
+    "prism": {
+      "name": "PRISM Repurposing 20Q2 (secondary screen)",
+      "source": "https://depmap.org/repurposing/",
+      "repository": "https://doi.org/10.6084/m9.figshare.20564034.v1",
+      "version": "20Q2",
+      "license": "Not stated on the figshare record or readable repurposing page; DepMap terms (https://depmap.org/portal/terms) apply. NOT VERIFIED - check before redistribution.",
+      "citation": "Corsello SM et al. Discovering the anti-cancer potential of non-oncology drugs by systematic viability profiling. Nat Cancer 1, 235-248 (2020). doi:10.1038/s43018-019-0018-6",
+      "files": {
+        "secondary-dose-response-curve-parameters.csv": {
+          "url": "https://ndownloader.figshare.com/files/36794595",
+          "md5": "eb0c7ee3ccb9e480148c71fcdc97312e"
+        },
+        "secondary-cell-line-info.csv": {
+          "url": "https://ndownloader.figshare.com/files/36794589",
+          "md5": "4c3a5fbee769e8384064a8fbe4b4ed7d"
+        },
+        "secondary-readme.txt": {
+          "url": "https://ndownloader.figshare.com/files/36794613",
+          "md5": "47419770d1edfcc36e0b11465f7d1fd0"
+        }
+      }
+    },
+    "depmap": {
+      "name": "DepMap Public 22Q2 (CCLE molecular profiles)",
+      "source": "https://depmap.org/portal/download/all/",
+      "repository": "https://doi.org/10.6084/m9.figshare.19700056.v2",
+      "version": "22Q2",
+      "license": "Not stated on the figshare record; DepMap terms (https://depmap.org/portal/terms) apply. NOT VERIFIED - check before redistribution.",
+      "citation": "DepMap, Broad (2022). DepMap 22Q2 Public. figshare. doi:10.6084/m9.figshare.19700056.v2; Ghandi M et al. Nature 569, 503-508 (2019).",
+      "files": {
+        "sample_info.csv": {
+          "url": "https://ndownloader.figshare.com/files/35020903",
+          "md5": "0a485aebbbea895cd150e3d8b622c167"
+        },
+        "CCLE_expression.csv": {
+          "url": "https://ndownloader.figshare.com/files/34989919",
+          "md5": "0b8a120a368ff69a80368629afee39fb"
+        },
+        "CCLE_mutations_bool_damaging.csv": {
+          "url": "https://ndownloader.figshare.com/files/34989943",
+          "md5": "4bb3f75f798cfa867c34f9abd4553490"
+        },
+        "CCLE_mutations_bool_hotspot.csv": {
+          "url": "https://ndownloader.figshare.com/files/34989946",
+          "md5": "e88e3eacbd9fb529a3679f43cf237423"
+        }
+      }
+    }
+  }
+}
