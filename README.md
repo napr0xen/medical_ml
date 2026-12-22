@@ -1,73 +1,59 @@
 # Drug Response Intelligence Platform
 
-A research dashboard and reproducible machine-learning pipeline that estimates how strongly a
-cancer cell line responds to a drug compound in vitro, using real experimental drug-response data.
+A research dashboard and reproducible machine-learning pipeline that predicts how strongly a **cancer cell line** responds to a **compound in vitro**,
+using real experimental drug-response data (PRISM Repurposing secondary screen), DepMap molecular profiles, machine learning and explainable AI.
 
-> **Scientific scope.** This project predicts *experimental in-vitro cell-line response*. It does
-> **not** establish clinical efficacy, patient suitability, or any treatment recommendation.
-> Predictions are always distinguished from measured results.
+> **Scientific scope.** Outputs are predictions of *experimental in-vitro cell-line response*. They are **not** clinical efficacy statements, patient
+> suitability assessments or treatment recommendations. Measured results and model predictions are always shown separately.
 
-## Status
+## What it does
+- **Data pipeline:** checksum-verified download, schema validation, quality control, identifier mapping, replicate collapsing, provenance manifest, leakage-aware splits.
+- **Models:** 11 compared (dummy, compound-mean, linear, ridge, elastic net, random forest, extra trees, SVR, HistGB, XGBoost, LightGBM) on drug descriptors + Morgan
+  fingerprints and cell-line expression / damaging mutations / lineage; versioned, hash-checked artifacts.
+- **Validation:** random, unseen cell line, unseen compound, scaffold and double cold-start splits; grouped CV; conformal intervals; GDSC2 rank-agreement check.
+- **Explainability:** SHAP, permutation importance, partial dependence, per-prediction explanations (model behaviour, not mechanism).
+- **Dashboard (Streamlit + Plotly, 8 pages):** Overview, Drug Explorer, Cell-Line Explorer, Drug Response Predictor, Model Laboratory, Explainability, Dataset Explorer, Methodology.
 
-Under staged development (milestone branches `phase/01` … `phase/06`, release `v1.0.0`).
-Milestones 1-3 are complete: foundation, data ingestion, and the exploratory dashboard (Overview, Drug Explorer,
-Cell-Line Explorer, Dataset Explorer, Methodology) with an EDA report (`reports/EDA_REPORT.md`, regenerate with
-`python scripts/run_eda.py`). Milestone 4 adds features, 11 compared models, persistence and the prediction pipeline. Predictor, Model Laboratory and Explainability pages arrive in milestones 5-6.
+## Headline results (honest summary; details in `docs/validation_and_explainability.md`)
+| Validation | LightGBM test R2 | compound-mean baseline R2 |
+|---|---|---|
+| random pairs (optimistic) | 0.636 | 0.600 |
+| unseen cell lines | 0.609 | 0.619 |
+| unseen compounds | 0.032 | -0.035 (global mean) |
+| double cold-start | 0.081 | -0.001 (global mean) |
 
-## Quick start
+Pooled R2 is mostly *compound identity* (62% of AUC variance). On unseen cell lines no learned model beats the compound's average, and new compounds
+are poorly predicted from chemistry alone. The platform reports this prominently rather than hiding it.
 
+## Install and run
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python -m pytest -q
+python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+python scripts/prepare_data.py                         # downloads ~0.7 GB (md5-verified) and builds data/processed (~40 s)
+python scripts/train_models.py --rows 150000 --strategies random cell_line compound double_cold scaffold \
+    --models dummy_mean compound_mean ridge random_forest hist_gradient_boosting xgboost lightgbm --deploy --tag m5   # ~15 min
+python scripts/run_explainability.py                   # SHAP / permutation reports (needs the deployed model)
 streamlit run app/main.py
+python -m pytest -q                                    # automated tests (real-data tests skip when data is absent)
 ```
+Full reproduction (EDA, comparison reports, grouped CV, GDSC2 check): `docs/installation_reproducibility.md`.
 
-## Prepare the data (milestone 2)
-
-```bash
-python scripts/prepare_data.py      # downloads ~0.5 GB (md5-verified) into data/raw, builds data/processed (~40 s)
-```
-
-Sources: PRISM Repurposing 20Q2 (figshare 20564034) and DepMap 22Q2 (figshare 19700056).
-Raw and processed data are git-ignored. See `docs/data_assessment.md` (why these datasets),
-`docs/data_processing.md` (methods) and `docs/data_quality_report.md` (counts, missingness).
-Primary endpoint: PRISM **AUC** (lower AUC = more sensitive; IC50 is right-censored for 46% of pairs).
-
-## Train and compare models (milestone 4)
-
-```bash
-python scripts/train_models.py --rows 150000 --strategies random cell_line --deploy --tag m4   # ~25 min on 15 cores
-python scripts/make_model_report.py                                                           # -> reports/MODEL_COMPARISON.md
-```
-Models are saved under `models/` (git-ignored) with a registry; see `docs/model_documentation.md` and `docs/feature_engineering.md`.
-
-## Validate and explain (milestone 5)
-
-```bash
-python scripts/train_models.py --rows 150000 --strategies random cell_line compound double_cold scaffold --deploy --tag m5
-python scripts/run_cv.py --models compound_mean lightgbm --folds 5       # grouped CV
-python scripts/run_external_validation.py                                 # GDSC2 rank agreement (downloads 22 MB)
-python scripts/run_explainability.py                                      # SHAP / permutation / partial dependence
-```
-Results and interpretation: `docs/validation_and_explainability.md`. **Headline:** pooled R2 ~0.6 is mostly compound identity; on unseen cell
-lines no learned model beats the compound-mean baseline, and unseen compounds give R2 of only ~0.03-0.10.
-
-## Layout
-
+## Repository layout
 | Path | Purpose |
 |---|---|
-| `app/` | Streamlit dashboard (`main.py`, `views/`, `components/`, `styles/`) |
-| `src/` | Data, features, models, explainability code (UI-independent) |
-| `configs/` | Central configuration (`config.yaml`) |
-| `data/` | `raw/ interim/ processed/` are git-ignored and rebuilt by the pipeline |
-| `models/` | Trained artifacts (git-ignored) |
-| `tests/` | Automated tests |
-| `docs/`, `reports/` | Research documentation and reports |
+| `app/` | Streamlit dashboard: `main.py`, `views/` (pages), `components/`, `styles/` |
+| `src/` | `data/` pipeline, `features/`, `models/`, `explainability/`, `experiments/` reporting (UI-independent) |
+| `configs/` | `config.yaml`, `datasets.yaml` (sources, checksums, citations), `models.yaml` |
+| `scripts/` | CLI entry points (prepare data, EDA, train, CV, external validation, explainability, reports) |
+| `tests/` | automated tests (synthetic fixtures are labelled; no synthetic data in any reported result) |
+| `docs/`, `reports/` | methodology, guides, generated reports and experiment results |
+| `data/`, `models/` | git-ignored local data and artifacts |
 
-## Planned data sources
+## Documentation
+Architecture `docs/architecture.md` - Dataset assessment `docs/data_assessment.md` - Data processing `docs/data_processing.md` - Quality report `docs/data_quality_report.md` -
+Data dictionary `docs/data_dictionary.md` - Feature engineering `docs/feature_engineering.md` - Models `docs/model_documentation.md` -
+Validation, uncertainty and explainability `docs/validation_and_explainability.md` - User guide `docs/user_guide.md` - Install/reproduce `docs/installation_reproducibility.md` -
+Limitations `docs/limitations.md` - References `docs/references.md` - Milestone history `docs/milestone_history.md` - Final report `reports/FINAL_PROJECT_REPORT.md`.
 
-PRISM Repurposing secondary screen (Broad/DepMap), DepMap/CCLE molecular profiles, with GDSC2 and
-CTRP investigated for external validation. Details and licences will be in `docs/`.
-
-License: MIT (code). Datasets keep their original licences.
+## Licence and data terms
+Code: MIT (`LICENSE`). Datasets keep their original terms (PRISM / DepMap / GDSC); licence status could not be machine-verified for PRISM and DepMap and is recorded as such in
+`docs/dataset_manifest.json`. No raw datasets, models or credentials are committed.
