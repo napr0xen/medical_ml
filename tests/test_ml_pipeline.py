@@ -157,3 +157,14 @@ def test_report_renders_selected_model_and_handles_nan():
                           "selection_rule": "x"}, "results": {"a": r(0.3, float("nan")), "b": r(0.2, 0.3)}, "best_by_validation": "b"}
     md = report.render([exp])
     assert "b **(selected)**" in md and "n/a" in md
+
+
+def test_predictor_explanation_matches_prediction_and_baselines_return_none(ml_processed):
+    r = training.run_experiment("random", ["compound_mean", "lightgbm"], config=FAST, seed=1, processed=ml_processed, keep_models=True)
+    training.deploy(r, training.load_modelling_tables(ml_processed), name="lightgbm", processed=ml_processed)
+    p = Predictor(processed=ml_processed)
+    e = p.explain("ACH-000003", compound_id="BRD-K00000001", top=4)
+    pred = p.predict("ACH-000003", compound_id="BRD-K00000001")
+    assert e["prediction"] == pytest.approx(pred.predicted_auc, abs=1e-3) and len(e["top_contributions"]) == 4
+    training.deploy(r, training.load_modelling_tables(ml_processed), name="compound_mean", processed=ml_processed)
+    assert Predictor(processed=ml_processed).explain("ACH-000003", compound_id="BRD-K00000001") is None

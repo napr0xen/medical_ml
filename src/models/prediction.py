@@ -58,6 +58,22 @@ class Predictor:
         tmp = pd.DataFrame({"compound_id": ["custom"], "smiles": [smiles]})
         return self.fz.drug_matrix(tmp), "custom-smiles", smiles
 
+    def features(self, depmap_id: str, compound_id: str | None = None, smiles: str | None = None) -> tuple[np.ndarray, str, str | None]:
+        """Frozen-featuriser feature row (1, p) for the pair, plus compound label and SMILES."""
+        drug_m, label, smi = self._drug_row(compound_id, smiles)
+        cell_m = self.fz.cell_matrix(self.expr.loc[[depmap_id]], self.mut.reindex([depmap_id]), self.cells)
+        pair = pd.DataFrame({"compound_id": [drug_m.index[0]], "depmap_id": [depmap_id]})
+        return PairFeaturizer.assemble(pair, drug_m, cell_m), label, smi
+
+    def explain(self, depmap_id: str, compound_id: str | None = None, smiles: str | None = None, top: int = 10) -> dict | None:
+        """SHAP contributions for one pair (tree models only; None for baselines). Describes the model, not biology."""
+        if self.meta["model_name"] in ("compound_mean", "dummy_mean", "linear", "ridge", "elastic_net", "svr"):
+            return None
+        from src.explainability import shap_analysis as sa
+
+        x, _, _ = self.features(depmap_id, compound_id, smiles)
+        return sa.explain_row(self.model, x[0], self.fz.feature_names, self.fz.feature_groups, top)
+
     def predict(self, depmap_id: str, compound_id: str | None = None, smiles: str | None = None) -> Prediction:
         if (compound_id is None) == (smiles is None):
             raise ValueError("provide exactly one of compound_id or smiles")
@@ -65,10 +81,7 @@ class Predictor:
             raise KeyError(f"unknown compound {compound_id}")
         if depmap_id not in self.expr.index:
             raise KeyError(f"cell line {depmap_id} has no expression profile; it cannot be featurised")
-        drug_m, label, smi = self._drug_row(compound_id, smiles)
-        cell_m = self.fz.cell_matrix(self.expr.loc[[depmap_id]], self.mut.reindex([depmap_id]), self.cells)
-        pair = pd.DataFrame({"compound_id": [drug_m.index[0]], "depmap_id": [depmap_id]})
-        x = PairFeaturizer.assemble(pair, drug_m, cell_m)
+        x, label, smi = self.features(depmap_id, compound_id, smiles)
         if self.meta["model_name"] == "compound_mean":
             y = float(self.model.predict(None, compound_ids=[compound_id or "custom"])[0])
         else:

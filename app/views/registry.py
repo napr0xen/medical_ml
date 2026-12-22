@@ -33,7 +33,8 @@ PAGES = [
 
 
 IMPLEMENTED = {"overview": "overview", "drugs": "drug_explorer", "cell-lines": "cell_line_explorer",
-               "datasets": "dataset_explorer", "methodology": "methodology"}
+               "datasets": "dataset_explorer", "methodology": "methodology", "predictor": "predictor",
+               "model-lab": "model_lab", "explainability": "explainability"}
 
 
 def _lazy(module: str) -> Callable[[], None]:
