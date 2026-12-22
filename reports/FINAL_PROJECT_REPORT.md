@@ -78,4 +78,13 @@ compound-mean baselines on unseen-compound splits, hyper-parameter search under 
 See `docs/milestone_history.md` for each branch, pull request and merge commit. Repository: https://github.com/napr0xen/medical_ml
 
 ## 15. Release record
-Appended on the release branch after the release checks.
+Branch [`release/v1.0.0`](https://github.com/napr0xen/medical_ml/tree/release/v1.0.0), pull request [#7](https://github.com/napr0xen/medical_ml/pull/7), tag `v1.0.0`
+(https://github.com/napr0xen/medical_ml/releases/tag/v1.0.0). Checks run on the release branch (all executed):
+- Full test suite: 59 passed (CI `pytest` also required to pass on the PR).
+- Data pipeline: `prepare_data.py` re-run; all 7 source files re-verified by md5; rebuilt response table identical to the one used for training; manifest operations and quality statistics identical.
+- Model loading and prediction: registered LightGBM artifact loads with hash check; known-pair and novel-SMILES predictions run; novel structure triggers the out-of-domain and not-in-training warnings.
+- Dashboard: all pages render on real data (AppTest) and the predictor and model laboratory were exercised in a browser against the deployed model.
+- Security: no tracked file >1 MB, no data/model/env files tracked, no secret patterns, no private paths; `git fsck` clean (one harmless dangling blob).
+- Independent review (read-only reviewer agent): no leakage or prediction-as-measurement defect found. Fixed before release: unparseable SMILES now use the unseen-compound interval; in-sample notice when a measurement exists;
+  registry name/version validated against path traversal; incomplete scaffold maps rejected; integrity-hash comment corrected (it detects corruption only, not tampering by someone with write access).
+  Left as documented limitations: limitation text on the predictor page is static, empty validation partitions with very few groups raise an error, and SVG/HTML rendering uses trusted dataset/static content only.

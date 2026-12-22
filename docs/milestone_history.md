@@ -10,9 +10,9 @@ all branches are retained. Base: https://github.com/napr0xen/medical_ml
 | 3 | [`phase/03-exploratory-dashboard`](https://github.com/napr0xen/medical_ml/tree/phase/03-exploratory-dashboard) | [#3](https://github.com/napr0xen/medical_ml/pull/3) | 35413e2 | EDA report, Overview / Drug / Cell-line / Dataset / Methodology pages, curve and descriptor modules |
 | 4 | [`phase/04-ml-modeling`](https://github.com/napr0xen/medical_ml/tree/phase/04-ml-modeling) | [#4](https://github.com/napr0xen/medical_ml/pull/4) | bacf850 | featuriser, 11 models, evaluation, registry, prediction pipeline |
 | 5 | [`phase/05-validation-explainability`](https://github.com/napr0xen/medical_ml/tree/phase/05-validation-explainability) | [#5](https://github.com/napr0xen/medical_ml/pull/5) | 516399c | group-aware validation, grouped CV, conformal intervals, GDSC2 check, SHAP / permutation / PDP |
-| 6 | [`phase/06-platform-integration`](https://github.com/napr0xen/medical_ml/tree/phase/06-platform-integration) | [#6](https://github.com/napr0xen/medical_ml/pull/6) | see GitHub | Predictor, Model Laboratory, Explainability pages, hardening, full documentation, final report |
+| 6 | [`phase/06-platform-integration`](https://github.com/napr0xen/medical_ml/tree/phase/06-platform-integration) | [#6](https://github.com/napr0xen/medical_ml/pull/6) | 5d02a9b | Predictor, Model Laboratory, Explainability pages, hardening, full documentation, final report |
 
 Notable engineering findings along the way (all fixed in the milestone where found): README-documented `convergence` column absent from the data (M2); a duplicate count that was
 really STR-failed rows with missing IDs (M2); multi-SMILES strings that RDKit could not parse (M2); Streamlit auto-registering a `pages/` folder, renamed `app/views` (M3);
 ExtraTrees `max_samples` misuse (M4); scaffold splitting requiring group maps (M5); predictor page assuming optional metadata columns (M6).
-The release branch and tag are described in `reports/FINAL_PROJECT_REPORT.md`.
+Release: branch [`release/v1.0.0`](https://github.com/napr0xen/medical_ml/tree/release/v1.0.0), PR [#7](https://github.com/napr0xen/medical_ml/pull/7), tag `v1.0.0`. See `reports/FINAL_PROJECT_REPORT.md` section 15.

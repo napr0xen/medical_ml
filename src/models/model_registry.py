@@ -12,8 +12,12 @@ from src.config import get_settings
 
 
 # SECURITY: joblib artifacts are pickle-based and can execute code on load. They are only created by this project's own
-# training code into the git-ignored models/ folder, and load_model() refuses a file whose SHA-256 differs from the one
-# recorded at save time. Never load model files obtained from untrusted sources.
+# training code into the git-ignored models/ folder. The SHA-256 stored in metadata.json detects ACCIDENTAL corruption or
+# partial edits only; it is NOT protection against someone who can write to models/ (they can rewrite the hash too).
+# Never load model files obtained from untrusted sources.
+import re as _re
+
+_SAFE = _re.compile(r"^[A-Za-z0-9_.-]+$")
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -79,6 +83,8 @@ def load_model(name: str | None = None, version: str | None = None, root: Path |
         if not versions:
             raise FileNotFoundError(f"no versions of {name}")
         version = versions[-1]
+    if not (_SAFE.match(name) and _SAFE.match(version)) or ".." in (name, version):
+        raise ValueError(f"invalid model name/version: {name!r}/{version!r}")
     d = root / name / version
     if not (d / "model.joblib").exists():
         raise FileNotFoundError(f"missing artifact {d}")
