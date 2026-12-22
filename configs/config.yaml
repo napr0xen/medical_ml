@@ -1,0 +1,23 @@
+# Central configuration for the Drug Response Intelligence Platform.
+project:
+  name: Drug Response Intelligence Platform
+  version: 0.1.0
+  seed: 42
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  data_synthetic: data/synthetic
+  models: models
+  reports: reports
+
+# Response endpoint is finalised in milestone 2 after inspecting the dataset.
+target:
+  primary_dataset: prism_repurposing_20q2_secondary
+  endpoint: auc          # one of: auc, log_ic50 (never mixed)
+
+disclaimer: >
+  Predictions describe experimental in-vitro cancer cell-line response only.
+  They are not clinical treatment recommendations and say nothing about
+  efficacy or suitability for any patient.
