@@ -1,0 +1,32 @@
+# Dataset registry: sources, versions, checksums, licensing and citations.
+# md5 values come from the figshare API record of each file.
+prism:
+  name: PRISM Repurposing 20Q2 (secondary screen)
+  source: https://depmap.org/repurposing/
+  repository: https://doi.org/10.6084/m9.figshare.20564034.v1
+  version: 20Q2
+  license: "Not stated on the figshare record or readable repurposing page; DepMap terms (https://depmap.org/portal/terms) apply. NOT VERIFIED - check before redistribution."
+  citation: "Corsello SM et al. Discovering the anti-cancer potential of non-oncology drugs by systematic viability profiling. Nat Cancer 1, 235-248 (2020). doi:10.1038/s43018-019-0018-6"
+  files:
+    secondary-dose-response-curve-parameters.csv: {url: "https://ndownloader.figshare.com/files/36794595", md5: eb0c7ee3ccb9e480148c71fcdc97312e}
+    secondary-cell-line-info.csv: {url: "https://ndownloader.figshare.com/files/36794589", md5: 4c3a5fbee769e8384064a8fbe4b4ed7d}
+    secondary-readme.txt: {url: "https://ndownloader.figshare.com/files/36794613", md5: 47419770d1edfcc36e0b11465f7d1fd0}
+depmap:
+  name: DepMap Public 22Q2 (CCLE molecular profiles)
+  source: https://depmap.org/portal/download/all/
+  repository: https://doi.org/10.6084/m9.figshare.19700056.v2
+  version: 22Q2
+  license: "Not stated on the figshare record; DepMap terms (https://depmap.org/portal/terms) apply. NOT VERIFIED - check before redistribution."
+  citation: "DepMap, Broad (2022). DepMap 22Q2 Public. figshare. doi:10.6084/m9.figshare.19700056.v2; Ghandi M et al. Nature 569, 503-508 (2019)."
+  files:
+    sample_info.csv: {url: "https://ndownloader.figshare.com/files/35020903", md5: 0a485aebbbea895cd150e3d8b622c167}
+    CCLE_expression.csv: {url: "https://ndownloader.figshare.com/files/34989919", md5: 0b8a120a368ff69a80368629afee39fb}
+    CCLE_mutations_bool_damaging.csv: {url: "https://ndownloader.figshare.com/files/34989943", md5: 4bb3f75f798cfa867c34f9abd4553490}
+    CCLE_mutations_bool_hotspot.csv: {url: "https://ndownloader.figshare.com/files/34989946", md5: e88e3eacbd9fb529a3679f43cf237423}
+
+# Processing choices (documented in docs/data_processing.md)
+processing:
+  screen_id: HTS002          # the 1,448-compound, 8-dose screen of Corsello et al.; other screens use different protocols
+  max_auc: 2.0               # AUC above this is dose-range extrapolation noise (99th pct = 1.74)
+  require_str_pass: true
+  min_mutation_cell_lines: 3 # keep mutation columns present in >=3 cell lines

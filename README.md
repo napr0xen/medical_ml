@@ -22,6 +22,17 @@ python -m pytest -q
 streamlit run app/main.py
 ```
 
+## Prepare the data (milestone 2)
+
+```bash
+python scripts/prepare_data.py      # downloads ~0.5 GB (md5-verified) into data/raw, builds data/processed (~40 s)
+```
+
+Sources: PRISM Repurposing 20Q2 (figshare 20564034) and DepMap 22Q2 (figshare 19700056).
+Raw and processed data are git-ignored. See `docs/data_assessment.md` (why these datasets),
+`docs/data_processing.md` (methods) and `docs/data_quality_report.md` (counts, missingness).
+Primary endpoint: PRISM **AUC** (lower AUC = more sensitive; IC50 is right-censored for 46% of pairs).
+
 ## Layout
 
 | Path | Purpose |
