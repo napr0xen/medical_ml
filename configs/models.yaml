@@ -1,0 +1,19 @@
+# Model catalogue. max_train_rows caps the training sample for expensive learners (rows are sampled with the
+# experiment seed from the TRAINING partition only). Parameters are fixed presets; selection uses the validation split.
+featurizer:
+  n_genes: 500
+  min_mut_freq: 0.05
+  max_mut_genes: 150
+
+models:
+  dummy_mean:       {params: {}}
+  compound_mean:    {params: {}}
+  linear:           {params: {}}
+  ridge:            {params: {alpha: 100.0}}
+  elastic_net:      {params: {alpha: 0.001, l1_ratio: 0.5, max_iter: 300}, max_train_rows: 60000}
+  random_forest:    {params: {n_estimators: 150, max_features: 0.2, min_samples_leaf: 5, max_samples: 0.5}, max_train_rows: 120000}
+  extra_trees:      {params: {n_estimators: 150, max_features: 0.2, min_samples_leaf: 5}, max_train_rows: 60000}
+  svr:              {params: {C: 1.0, epsilon: 0.05, kernel: rbf, gamma: scale, cache_size: 2000}, max_train_rows: 12000}
+  hist_gradient_boosting: {params: {max_iter: 400, learning_rate: 0.08, max_leaf_nodes: 63, early_stopping: true, validation_fraction: 0.1}}
+  xgboost:          {params: {n_estimators: 600, learning_rate: 0.06, max_depth: 8, subsample: 0.7, colsample_bytree: 0.4, min_child_weight: 5}}
+  lightgbm:         {params: {n_estimators: 800, learning_rate: 0.06, num_leaves: 127, subsample: 0.7, subsample_freq: 1, colsample_bytree: 0.4, min_child_samples: 20}}
