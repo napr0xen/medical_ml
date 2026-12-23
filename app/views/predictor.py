@@ -31,7 +31,7 @@ def _interval_for(pred, meta: dict) -> tuple[str, dict | None]:
 
 
 def render() -> None:
-    ui.page_header("Drug Response Predictor", "Predicted in-vitro response (PRISM AUC) of a cancer cell line to a compound.")
+    ui.page_header("Drug response predictor", "Predicted in-vitro response (PRISM AUC) of a cancer cell line to a compound")
     ui.disclaimer()
     data.require_data()
     if not model_registry.read_registry().get("best"):
@@ -50,7 +50,7 @@ def render() -> None:
     c1, c2 = st.columns(2)
     with c1:
         st.subheader("1. Compound")
-        cid = st.selectbox("Select a compound", comp.compound_id, format_func=lambda i: f"{comp.set_index('compound_id').name.get(i) or i}  [{i}]")
+        cid = st.selectbox("Compound", comp.compound_id, format_func=lambda i: f"{comp.set_index('compound_id').name.get(i) or i}  [{i}]")
         row = comp[comp.compound_id == cid].iloc[0]
         st.caption(f"Mechanism: {row.get('moa') or 'n/a'} - Targets: {row.get('target') or 'n/a'} - Phase annotation: {row.get('phase') or 'n/a'}")
         st.code(row.smiles, language=None)
@@ -60,12 +60,12 @@ def render() -> None:
         st.subheader("2. Cancer cell line")
         lin = st.selectbox("Lineage filter", ["(all)"] + sorted(cells.lineage.dropna().unique()))
         sub = cells if lin == "(all)" else cells[cells.lineage == lin]
-        did = st.selectbox("Select a cell line", sub.depmap_id, format_func=lambda i: f"{sub.set_index('depmap_id').cell_line_name.get(i) or i}  [{i}]")
+        did = st.selectbox("Cell line", sub.depmap_id, format_func=lambda i: f"{sub.set_index('depmap_id').cell_line_name.get(i) or i}  [{i}]")
         r = sub[sub.depmap_id == did].iloc[0]
         st.caption(f"Lineage: {r.lineage} - Disease: {r.get('primary_disease') or 'n/a'} - Expression profile: available; mutation profile: {'available' if r.get('has_mutation') else 'missing'}")
 
     st.subheader("3. Predict")
-    if not st.button("Predict experimental response", type="primary"):
+    if not st.button("Predict response", type="primary"):
         st.caption("Inputs used by the model: compound structure (descriptors + Morgan fingerprint), cell-line expression of selected genes, "
                    "damaging mutations and lineage.")
         return
@@ -93,12 +93,12 @@ def render() -> None:
     ref = res.reference
     if ref:
         fig = go.Figure()
-        fig.add_shape(type="rect", x0=ref["q5"], x1=ref["q95"], y0=-0.3, y1=0.3, fillcolor="#e1ecef", line_width=0)
-        fig.add_shape(type="rect", x0=ref["q25"], x1=ref["q75"], y0=-0.3, y1=0.3, fillcolor="#b9d3da", line_width=0)
+        fig.add_shape(type="rect", x0=ref["q5"], x1=ref["q95"], y0=-0.3, y1=0.3, fillcolor="#e1ecef", line_width=0, layer="below")
+        fig.add_shape(type="rect", x0=ref["q25"], x1=ref["q75"], y0=-0.3, y1=0.3, fillcolor="#b9d3da", line_width=0, layer="below")
         fig.add_vline(x=ref["q50"], line_dash="dot", line_color=charts.GREY)
-        fig.add_scatter(x=[res.predicted_auc], y=[0], mode="markers", marker=dict(size=16, color=charts.TEAL), name="predicted")
+        fig.add_scatter(x=[res.predicted_auc], y=[0], mode="markers", marker=dict(size=16, color="white", line=dict(color=charts.TEAL, width=3)), name="Predicted (hollow)")
         if res.measured_auc is not None:
-            fig.add_scatter(x=[res.measured_auc], y=[0], mode="markers", marker=dict(size=14, color=charts.RUST, symbol="diamond"), name="measured")
+            fig.add_scatter(x=[res.measured_auc], y=[0], mode="markers", marker=dict(size=14, color=charts.RUST), name="Measured (solid)")
         fig.update_yaxes(visible=False, range=[-1, 1]).update_xaxes(title="AUC (lower = more sensitive)")
         fig.update_layout(title="Position in the training AUC distribution (light 5-95%, dark 25-75%, dotted median)")
         st.plotly_chart(charts.style(fig, 230), width="stretch")

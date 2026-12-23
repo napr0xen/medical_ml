@@ -9,7 +9,7 @@ from app.components import charts, data, ui
 
 
 def render() -> None:
-    ui.page_header("Dataset Explorer", "Sources, provenance, quality control and distributions.")
+    ui.page_header("Dataset explorer", "Sources, provenance, quality control and distributions")
     ui.disclaimer()
     data.require_data()
     man, resp = data.manifest(), data.response()

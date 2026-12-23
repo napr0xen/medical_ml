@@ -38,7 +38,7 @@ def deployed_test_predictions() -> pd.DataFrame:
 
 
 def render() -> None:
-    ui.page_header("Model Laboratory", "Compare algorithms, inspect validation and residuals, and run small controlled experiments.")
+    ui.page_header("Model laboratory", "Compare algorithms, inspect validation and residuals, and run small controlled experiments")
     ui.disclaimer()
     data.require_data()
     exps = load_experiments()
