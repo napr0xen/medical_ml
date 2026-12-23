@@ -34,7 +34,7 @@ def render() -> None:
     mol = parse_smiles(row.smiles)
     with a:
         if mol is not None:
-            st.markdown(Draw.MolsToGridImage([mol], molsPerRow=1, subImgSize=(300, 220), useSVG=True), unsafe_allow_html=True)
+            st.image(Draw.MolToImage(mol, size=(360, 260)), caption="Parent structure (largest fragment)", width="stretch")
         else:
             st.info("No valid structure available for this compound.")
     with b:
