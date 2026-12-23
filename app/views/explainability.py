@@ -21,7 +21,7 @@ def _load() -> tuple[dict, pd.DataFrame] | None:
 
 
 def render() -> None:
-    ui.page_header("Explainability", "How the fitted model uses its inputs (statistical explanation, not biological causation).")
+    ui.page_header("Explainability", "How the fitted model uses its inputs (statistical explanation, not biological causation)")
     ui.disclaimer()
     st.warning("**Feature importance and SHAP values describe model behaviour on associations in the training data. They do not show that a gene, "
                "mutation or chemical property causes drug sensitivity.** Drug features here largely encode compound identity.")

@@ -38,7 +38,7 @@ with preprocessing and feature selection fitted on training data only.
 
 
 def render() -> None:
-    ui.page_header("Research & Methodology", "Objective, data, definitions, validation and limitations.")
+    ui.page_header("Research & methodology", "Objective, data, definitions, validation and limitations")
     ui.disclaimer()
     st.markdown(TEXT)
     with st.expander("References"):

@@ -23,20 +23,20 @@ def model_status() -> tuple[str, str]:
 
 
 def render() -> None:
-    ui.page_header("Research Overview", "Experimental in-vitro drug response across cancer cell lines.")
+    ui.page_header("Research overview", "Experimental in-vitro drug response across cancer cell lines")
     ui.disclaimer()
     data.require_data()
     resp, comp, cells, man = data.response(), data.compounds(), data.cell_lines(), data.manifest()
-    c = st.columns(3) + st.columns(2)
+    c = st.columns(4)
     c[0].metric("Compounds", f"{resp.compound_id.nunique():,}")
     c[1].metric("Cancer cell lines", f"{resp.depmap_id.nunique():,}")
     c[2].metric("Measured observations", f"{len(resp):,}", help="Compound x cell-line pairs (median of replicate curves). Experimental, not predicted.")
-    c[3].metric("Source datasets", len(man["sources"]), help="PRISM Repurposing 20Q2 (response) and DepMap 22Q2 (molecular)")
-    c[4].metric("Target endpoint", get_settings().endpoint.upper(), help=charts.AUC_NOTE)
+    c[3].metric("Target endpoint", get_settings().endpoint.upper(), help=charts.AUC_NOTE)
     status, detail = model_status()
-    m = st.columns(2)
-    m[0].metric("Model status", status)
-    m[1].caption(f"**Best validated model:** {detail}")
+    with st.container(border=True):
+        m = st.columns([2, 5])
+        m[0].metric("Model status", status)
+        m[1].markdown(f"**Best validated model**  \n{detail}  \nSources: {len(man['sources'])} datasets (PRISM Repurposing 20Q2 response, DepMap 22Q2 molecular)")
 
     left, right = st.columns(2)
     fig = px.histogram(resp.sample(min(len(resp), 150_000), random_state=0), x="auc", nbins=80, color_discrete_sequence=[charts.TEAL],
@@ -44,7 +44,7 @@ def render() -> None:
     fig.update_xaxes(title="AUC (lower = more sensitive)")
     left.plotly_chart(charts.style(fig), width="stretch")
     lin = cells[cells.depmap_id.isin(resp.depmap_id)].lineage.value_counts().head(15).sort_values()
-    fig2 = px.bar(lin, orientation="h", title="Cell lines per lineage (top 15)", color_discrete_sequence=[charts.RUST])
+    fig2 = px.bar(lin, orientation="h", title="Cell lines per lineage (top 15)", color_discrete_sequence=[charts.TEAL])
     fig2.update_layout(showlegend=False).update_xaxes(title="cell lines").update_yaxes(title="")
     right.plotly_chart(charts.style(fig2), width="stretch")
 

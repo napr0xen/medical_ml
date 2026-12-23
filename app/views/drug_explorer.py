@@ -13,7 +13,7 @@ from src.features.drug_features import parse_smiles
 
 
 def render() -> None:
-    ui.page_header("Drug Explorer", "Compounds, chemistry and observed (measured) sensitivity.")
+    ui.page_header("Drug explorer", "Compounds, chemistry and observed (measured) sensitivity")
     ui.disclaimer()
     data.require_data()
     resp, comp = data.response(), data.compound_descriptors()

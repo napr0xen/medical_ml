@@ -13,21 +13,21 @@ import streamlit as st
 from app.components import ui
 
 PAGES = [
-    ("overview", "Research Overview", ":material/dashboard:", "Dataset, endpoint and model status at a glance.", "milestone 3",
+    ("overview", "Research overview", ":material/dashboard:", "Dataset, endpoint and model status at a glance", "milestone 3",
      ["Drug / cell-line / observation counts", "Selected target endpoint", "Best validated model and metrics", "Dataset provenance"]),
-    ("drugs", "Drug Explorer", ":material/science:", "Compounds, chemistry and observed sensitivity.", "milestone 3",
+    ("drugs", "Drug explorer", ":material/science:", "Compounds, chemistry and observed sensitivity", "milestone 3",
      ["Compound search and properties", "SMILES and targets", "Observed response across cell lines"]),
-    ("cell-lines", "Cell-Line Explorer", ":material/biotech:", "Cancer lineages and molecular characteristics.", "milestone 3",
+    ("cell-lines", "Cell-line explorer", ":material/biotech:", "Cancer lineages and molecular characteristics", "milestone 3",
      ["Lineage filters", "Expression and mutation views", "Observed response patterns"]),
-    ("predictor", "Drug Response Predictor", ":material/query_stats:", "Predicted in-vitro response for a drug and cell line.", "milestone 6",
+    ("predictor", "Drug response predictor", ":material/query_stats:", "Predicted in-vitro response for a drug and cell line", "milestone 6",
      ["Drug and cell-line selection", "Predicted value with uncertainty", "Per-prediction explanation and limitations"]),
-    ("model-lab", "Model Laboratory", ":material/experiment:", "Train, compare and evaluate models.", "milestone 6",
+    ("model-lab", "Model laboratory", ":material/experiment:", "Train, compare and evaluate models", "milestone 6",
      ["Model comparison", "Cross-validation and residuals", "Experiment history"]),
-    ("explainability", "Explainability", ":material/lightbulb:", "Statistical explanation of model behaviour.", "milestone 6",
+    ("explainability", "Explainability", ":material/lightbulb:", "Statistical explanation of model behaviour", "milestone 6",
      ["SHAP summaries", "Feature importance", "Individual explanations"]),
-    ("datasets", "Dataset Explorer", ":material/database:", "Sources, metadata, missingness and provenance.", "milestone 3",
+    ("datasets", "Dataset explorer", ":material/database:", "Sources, metadata, missingness and provenance", "milestone 3",
      ["Source metadata and citations", "Missingness", "Preprocessing history"]),
-    ("methodology", "Research & Methodology", ":material/menu_book:", "Objective, methods, validation and limitations.", "milestone 3",
+    ("methodology", "Research & methodology", ":material/menu_book:", "Objective, methods, validation and limitations", "milestone 3",
      ["Objective and dataset selection", "Validation design", "Limitations and licences"]),
 ]
 

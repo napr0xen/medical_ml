@@ -7,7 +7,7 @@ from app.components import charts, data, ui
 
 
 def render() -> None:
-    ui.page_header("Cancer Cell-Line Explorer", "Lineages, molecular characteristics and observed response patterns.")
+    ui.page_header("Cell-line explorer", "Lineages, molecular characteristics and observed response patterns")
     ui.disclaimer()
     data.require_data()
     resp, cells, comp = data.response(), data.cell_lines(), data.compounds()
