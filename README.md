@@ -6,6 +6,16 @@ using real experimental drug-response data (PRISM Repurposing secondary screen),
 > **Scientific scope.** Outputs are predictions of *experimental in-vitro cell-line response*. They are **not** clinical efficacy statements, patient
 > suitability assessments or treatment recommendations. Measured results and model predictions are always shown separately.
 
+## Demo
+
+**[▶ See the walkthrough](https://napr0xen.github.io/medical_ml/)** — saved screenshots of the dashboard pages, including one prediction. It is not the live app.
+
+![Tour of the dashboard: research overview, drug explorer, a response prediction, explainability](docs/demo/tour.gif)
+
+Captured locally on public PRISM / DepMap cell-line data. Full-size screenshots: [overview](docs/demo/overview.png) · [drug explorer](docs/demo/drug-explorer.png) · [predictor](docs/demo/predictor.png) · [explainability](docs/demo/explainability.png)
+
+To run it, follow [Install and run](#install-and-run).
+
 ## What it does
 - **Data pipeline:** checksum-verified download, schema validation, quality control, identifier mapping, replicate collapsing, provenance manifest, leakage-aware splits.
 - **Models:** 11 compared (dummy, compound-mean, linear, ridge, elastic net, random forest, extra trees, SVR, HistGB, XGBoost, LightGBM) on drug descriptors + Morgan

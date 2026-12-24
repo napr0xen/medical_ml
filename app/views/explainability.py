@@ -40,7 +40,7 @@ def render() -> None:
                                     .update_layout(showlegend=False).update_xaxes(tickformat=".0%", title="").update_yaxes(title="")), width="stretch")
         pg = pd.DataFrame(s["group_permutation"]).sort_values("rmse_increase_mean")
         b.plotly_chart(charts.style(px.bar(pg, x="rmse_increase_mean", y="group", orientation="h", error_x="rmse_increase_sd", title="Group permutation: RMSE increase when shuffled",
-                                           color_discrete_sequence=[charts.RUST]).update_yaxes(title="")), width="stretch")
+                                           color_discrete_sequence=[charts.TEAL], labels={"rmse_increase_mean": "RMSE increase"}).update_yaxes(title="")), width="stretch")
         top = pd.DataFrame(g["top_features"]).sort_values("mean_abs_shap").tail(20)
         st.plotly_chart(charts.style(px.bar(top, x="mean_abs_shap", y="label", color="group", orientation="h", title="Top 20 features by mean |SHAP|").update_yaxes(title=""), 520), width="stretch")
         ip = g["interaction_proxy"]

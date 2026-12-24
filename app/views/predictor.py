@@ -5,7 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from app.components import charts, data, ui
+from app.components import charts, data, ui, visuals
 from src.models import model_registry
 from src.models.prediction import Predictor
 
@@ -90,18 +90,10 @@ def render() -> None:
     if not res.warnings:
         st.success("No domain warnings: compound and cell line appear in the model's training entities and the structure is close to training compounds.")
 
-    ref = res.reference
-    if ref:
-        fig = go.Figure()
-        fig.add_shape(type="rect", x0=ref["q5"], x1=ref["q95"], y0=-0.3, y1=0.3, fillcolor="#e1ecef", line_width=0, layer="below")
-        fig.add_shape(type="rect", x0=ref["q25"], x1=ref["q75"], y0=-0.3, y1=0.3, fillcolor="#b9d3da", line_width=0, layer="below")
-        fig.add_vline(x=ref["q50"], line_dash="dot", line_color=charts.GREY)
-        fig.add_scatter(x=[res.predicted_auc], y=[0], mode="markers", marker=dict(size=16, color="white", line=dict(color=charts.TEAL, width=3)), name="Predicted (hollow)")
-        if res.measured_auc is not None:
-            fig.add_scatter(x=[res.measured_auc], y=[0], mode="markers", marker=dict(size=14, color=charts.RUST), name="Measured (solid)")
-        fig.update_yaxes(visible=False, range=[-1, 1]).update_xaxes(title="AUC (lower = more sensitive)")
-        fig.update_layout(title="Position in the training AUC distribution (light 5-95%, dark 25-75%, dotted median)")
-        st.plotly_chart(charts.style(fig, 230), width="stretch")
+    if res.reference:
+        ivt = (res.predicted_auc - iv["halfwidth"], res.predicted_auc + iv["halfwidth"]) if iv else None
+        visuals.embed(visuals.sensitivity_scale(res.predicted_auc, ivt, res.measured_auc, res.reference), 250)
+        st.caption("Shaded bands: 25-75% and 5-95% of AUC values in the training data; dotted line: median. Hover any marker for its value.")
 
     st.subheader("Why did the model predict this?")
     ex = pred.explain(did, compound_id=None if custom.strip() else cid, smiles=custom.strip() or None)

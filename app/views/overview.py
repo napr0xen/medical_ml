@@ -3,7 +3,7 @@ from __future__ import annotations
 import plotly.express as px
 import streamlit as st
 
-from app.components import charts, data, ui
+from app.components import charts, data, ui, visuals
 from src.config import get_settings
 
 
@@ -27,11 +27,10 @@ def render() -> None:
     ui.disclaimer()
     data.require_data()
     resp, comp, cells, man = data.response(), data.compounds(), data.cell_lines(), data.manifest()
-    c = st.columns(4)
-    c[0].metric("Compounds", f"{resp.compound_id.nunique():,}")
-    c[1].metric("Cancer cell lines", f"{resp.depmap_id.nunique():,}")
-    c[2].metric("Measured observations", f"{len(resp):,}", help="Compound x cell-line pairs (median of replicate curves). Experimental, not predicted.")
-    c[3].metric("Target endpoint", get_settings().endpoint.upper(), help=charts.AUC_NOTE)
+    st.html(visuals.kpi_row([("Compounds", f"{resp.compound_id.nunique():,}", "structure-level IDs"),
+                             ("Cancer cell lines", f"{resp.depmap_id.nunique():,}", "after STR and QC filters"),
+                             ("Measured observations", f"{len(resp):,}", "median of replicate curves, not predicted"),
+                             ("Target endpoint", get_settings().endpoint.upper(), "lower = more sensitive")]))
     status, detail = model_status()
     with st.container(border=True):
         m = st.columns([2, 5])

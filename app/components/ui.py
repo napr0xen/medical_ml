@@ -5,6 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from app.components import visuals
 from src.config import get_settings
 
 CSS = Path(__file__).resolve().parents[1] / "styles" / "theme.css"
@@ -22,7 +23,10 @@ def disclaimer() -> None:
 
 
 def page_header(title: str, subtitle: str) -> None:
-    st.markdown(f"<h1 class='page-title'>{title}</h1><p class='page-sub'>{subtitle}</p>", unsafe_allow_html=True)
+    left, right = st.columns([5, 2], vertical_alignment="bottom")
+    left.html(visuals.page_header_html(title, subtitle))
+    with right:
+        visuals.embed(visuals.curve_art(title), 100)
 
 
 def coming_soon(milestone: str, planned: list[str]) -> None:
